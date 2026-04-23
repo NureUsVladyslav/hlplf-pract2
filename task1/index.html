@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Цитата дня</title>
+  </head>
+  <body>
+    <h1>Випадкова цитата дня</h1>
+    <p id="quote">Завантаження...</p>
+    <p id="author"></p>
+
+    <script>
+      fetch("./quotes.json")
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error("Не вдалося завантажити JSON-файл");
+          }
+          return response.text();
+        })
+        .then((text) => {
+          const quotes = JSON.parse(text);
+
+          const randomIndex = Math.floor(Math.random() * quotes.length);
+          const randomQuote = quotes[randomIndex];
+
+          document.getElementById("quote").textContent =
+            `"${randomQuote.quote}"`;
+          document.getElementById("author").textContent =
+            `— ${randomQuote.author}`;
+        })
+        .catch((error) => {
+          document.getElementById("quote").textContent =
+            "Помилка завантаження цитати";
+          document.getElementById("author").textContent = "";
+          console.error(error);
+        });
+    </script>
+  </body>
+</html>

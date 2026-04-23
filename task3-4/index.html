@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Карта подій</title>
+    <link rel="stylesheet" href="style.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+  </head>
+  <body>
+    <h1>Інтерактивна карта подій</h1>
+
+    <div class="wrapper">
+      <div class="panel">
+        <h2>Додати подію</h2>
+
+        <form id="event-form">
+          <input type="text" id="title" placeholder="Назва події" required />
+          <input type="text" id="type" placeholder="Тип події" required />
+          <input type="date" id="date" required />
+          <input type="text" id="place" placeholder="Місце" required />
+          <textarea id="description" placeholder="Опис" required></textarea>
+          <input
+            type="number"
+            id="lat"
+            step="any"
+            placeholder="Широта"
+            required
+          />
+          <input
+            type="number"
+            id="lng"
+            step="any"
+            placeholder="Довгота"
+            required
+          />
+          <button type="submit">Додати</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h2>Карта</h2>
+        <div id="map"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Список подій</h2>
+      <div id="events-list"></div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
